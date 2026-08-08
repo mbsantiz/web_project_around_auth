@@ -7,6 +7,7 @@ import EditAvatar from "./components/EditAvatar/EditAvatar";
 import { useState } from "react";
 import Popup from "./components/Popup/Popup";
 import Card from "./components/Card/Card";
+import ImagePopup from "./components/ImagePopup/ImagePopup";
 
 const cards = [
   {
@@ -29,6 +30,7 @@ const cards = [
 
 export default function Main() {
   const [popup, setPopup] = useState(null);
+  const [selectedCard, setSelectedCard] = useState(null);
   const newCardPopup = { title: "Nuevo lugar", children: <NewCard /> };
   const editProfilePopup = {
     title: "Editar perfil",
@@ -106,7 +108,7 @@ export default function Main() {
 
       <ul className="elements">
         {cards.map((card) => (
-          <Card key={card._id} card={card} />
+          <Card key={card._id} card={card} onCardClick={setSelectedCard} />
         ))}
       </ul>
 
@@ -114,6 +116,9 @@ export default function Main() {
         <Popup onClose={handleClosePopup} title={popup.title}>
           {popup.children}
         </Popup>
+      )}
+      {selectedCard && (
+        <ImagePopup card={selectedCard} onClose={() => setSelectedCard(null)} />
       )}
     </>
   );

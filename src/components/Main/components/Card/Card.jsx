@@ -1,12 +1,17 @@
 import trashIcon from "../../../../images/Trash.png";
 import heartIcon from "../../../../images/heart.svg";
 
-export default function Card(props) {
-  const { name, link, isLiked } = props.card;
+export default function Card({ card, onCardClick }) {
+  const { name, link, isLiked } = card;
   return (
     <li className="elements__item">
       <div className="elements__image-container">
-        <img className="elements__image" src={link} alt={name} />
+        <img
+          className="elements__image"
+          src={link}
+          alt={name}
+          onClick={() => onCardClick(card)}
+        />
         <button
           aria-label="Delete card"
           className="elements__delete-button"
