@@ -5,7 +5,10 @@ export default function Popup(props) {
 
   return (
     <div className="popup">
-      <div className="popup__container">
+      <div
+        className={`popup__container ${!title ? "popup__content_content_image" : ""}`}
+      >
+        {" "}
         <button
           aria-label="Close modal"
           className="popup__close"
@@ -14,7 +17,7 @@ export default function Popup(props) {
         >
           <img src={closeIcon} alt="Cerrar" />
         </button>
-        <h3 className="popup__title">{title}</h3>
+        {title && <h3 className="popup__title">{title}</h3>}
         {children}
       </div>
     </div>

@@ -8,6 +8,7 @@ import { useState } from "react";
 import Popup from "./components/Popup/Popup";
 import Card from "./components/Card/Card";
 import ImagePopup from "./components/ImagePopup/ImagePopup";
+import RemoveCard from "./components/RemoveCard/RemoveCard";
 
 const cards = [
   {
@@ -41,6 +42,11 @@ export default function Main() {
     children: <EditAvatar />,
   };
 
+  const removeCardPopup = {
+    title: "¿Estás seguro?",
+    children: <RemoveCard />,
+  };
+
   function handleOpenPopup(popup) {
     setPopup(popup);
   }
@@ -50,7 +56,7 @@ export default function Main() {
   }
 
   return (
-    <>
+    <main>
       <section className="cover">
         <div className="cover__container">
           <div
@@ -120,6 +126,6 @@ export default function Main() {
       {selectedCard && (
         <ImagePopup card={selectedCard} onClose={() => setSelectedCard(null)} />
       )}
-    </>
+    </main>
   );
 }

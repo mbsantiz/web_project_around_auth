@@ -4,7 +4,7 @@ Around the U.S. — React
 Autor: Marcos Santiz
 Enlace: https://mbsantiz.github.io/web_project_around_react/
 
-Proyecto 14 del Bootcamp Software Developer
+Proyecto 13 del Bootcamp Software Developer
 
 📝 Descripción del Proyecto
 

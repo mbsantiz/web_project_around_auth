@@ -2,7 +2,7 @@ import trashIcon from "../../../../images/Trash.png";
 import heartIcon from "../../../../images/heart.svg";
 
 export default function Card({ card, onCardClick }) {
-  const { name, link, isLiked } = card;
+  const { name, link } = card;
   return (
     <li className="elements__item">
       <div className="elements__image-container">

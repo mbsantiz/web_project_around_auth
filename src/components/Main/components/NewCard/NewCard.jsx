@@ -18,7 +18,7 @@ export default function NewCard() {
           type="text"
         />
         <span className="popup__line"></span>
-        <span className="popup__error" id="about-error"></span>
+        <span className="popup__error" id="card-name-error"></span>
       </label>
       <label className="popup__field">
         <input
@@ -30,7 +30,7 @@ export default function NewCard() {
           type="url"
         />
         <span className="popup__line"></span>
-        <span className="popup__error" id="about-error"></span>
+        <span className="popup__error" id="card-link-error"></span>
       </label>
 
       <button className="button popup__savebutton" type="submit">
