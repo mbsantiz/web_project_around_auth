@@ -1,10 +1,22 @@
 import closeIcon from "../../../../images/CloseIcon.png";
+import { useEffect } from "react";
 
 export default function Popup(props) {
   const { onClose, title, children } = props;
 
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleEsc);
+    return () => document.removeEventListener("keydown", handleEsc);
+  }, [onClose]);
+
   return (
-    <div className="popup">
+    <div
+      className="popup"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div
         className={`popup__container ${!title ? "popup__content_content_image" : ""}`}
       >

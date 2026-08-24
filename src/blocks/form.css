@@ -165,3 +165,11 @@
   min-height: auto;
   padding-bottom: 36px;
 }
+
+.popup__content_content_image {
+  background: transparent;
+  min-height: auto;
+  padding: 0;
+  box-shadow: none;
+  width: auto;
+}

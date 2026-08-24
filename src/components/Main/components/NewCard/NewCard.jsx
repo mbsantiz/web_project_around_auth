@@ -1,7 +1,16 @@
-export default function NewCard() {
+export default function NewCard({ onAddCard }) {
+  function handleSubmit(e) {
+    e.preventDefault();
+    onAddCard({
+      name: e.target["card-name"].value,
+      link: e.target.link.value,
+    });
+  }
+
   return (
     <form
       className="popup__form"
+      onSubmit={handleSubmit}
       name="card-form"
       id="new-card-form"
       noValidate

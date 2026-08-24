@@ -1,6 +1,19 @@
-export default function EditAvatar() {
+export default function EditAvatar({ onUpdateAvatar }) {
+  function handleSubmit(e) {
+    e.preventDefault();
+    onUpdateAvatar({
+      avatar: e.target.avatar.value,
+    });
+  }
+
   return (
-    <form className="popup__form" name="edit-form" id="editAvatar" noValidate>
+    <form
+      className="popup__form"
+      onSubmit={handleSubmit}
+      name="edit-form"
+      id="editAvatar"
+      noValidate
+    >
       <label className="popup__field">
         <input
           className="popup__input popup__input_type_image"

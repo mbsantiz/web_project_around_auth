@@ -1,6 +1,20 @@
-export default function EditProfile() {
+export default function EditProfile({ onUpdateProfile }) {
+  function handleSubmit(e) {
+    e.preventDefault();
+    onUpdateProfile({
+      name: e.target.name.value,
+      about: e.target.about.value,
+    });
+  }
+
   return (
-    <form className="popup__form" name="edit-form" id="editForm" noValidate>
+    <form
+      className="popup__form"
+      onSubmit={handleSubmit}
+      name="edit-form"
+      id="editForm"
+      noValidate
+    >
       <label className="popup__field">
         <input
           className="popup__input popup__input_type_name"
